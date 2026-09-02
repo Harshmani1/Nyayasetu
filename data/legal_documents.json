@@ -1,0 +1,34 @@
+{
+  "documents": [
+    {
+      "title": "Tenant Rights - Security Deposit",
+      "category": "Tenant rights",
+      "source": "Sample legal note",
+      "text": "In many Indian rental situations, a landlord must return the security deposit after the tenancy ends, subject to any lawful deductions such as unpaid rent or verified damages. A tenant can ask for a written statement of deductions and should keep rent receipts, inspection records, and communications in case of a dispute."
+    },
+    {
+      "title": "Consumer Protection - Defective Goods",
+      "category": "Consumer protection",
+      "source": "Sample legal note",
+      "text": "Consumers have the right to seek repair, replacement, refund, or compensation when goods are defective or services are deficient. The complaint can be filed with the seller, service provider, or the consumer forum depending on the value and nature of the dispute."
+    },
+    {
+      "title": "Right to Information - Public Services",
+      "category": "Public policy",
+      "source": "Sample legal note",
+      "text": "Citizens can use the Right to Information Act to request information from public authorities about government services, public spending, schemes, and administrative decisions. The request should be made in writing and the authority is expected to respond within the prescribed time."
+    },
+    {
+      "title": "PM-Kisan Samman Nidhi",
+      "category": "Government scheme",
+      "source": "Sample policy note",
+      "text": "PM-Kisan provides income support to eligible small and marginal farmers. Applicants typically need to be landholding farmers, have valid land records, and complete the registration or verification process through the official portal or local agriculture department office."
+    },
+    {
+      "title": "Ayushman Bharat - Health Coverage",
+      "category": "Government scheme",
+      "source": "Sample policy note",
+      "text": "Ayushman Bharat aims to provide health insurance coverage to eligible families for hospitalisation and listed medical expenses. Beneficiaries should verify eligibility through the official portal or local assistance centers before applying or seeking treatment."
+    }
+  ]
+}

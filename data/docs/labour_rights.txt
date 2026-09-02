@@ -1,0 +1,24 @@
+TITLE: Employee / Labour Rights — Wages, Termination & Complaints (Reference Guide)
+SOURCE: Based on the Payment of Wages Act 1936, Industrial Disputes Act 1947, and the newer Code on Wages 2019 / Industrial Relations Code 2020 (being phased in across states).
+
+SECTION 1: Timely Payment of Wages
+1.1 - Under the Payment of Wages Act, wages must be paid before the 7th day of the following month (for establishments with fewer than 1000 workers) or before the 10th day (for establishments with 1000+ workers).
+1.2 - Under the Code on Wages 2019, wages must be paid within 2 working days of an employee's termination, resignation, or retrenchment.
+1.3 - Unauthorized deductions from wages are restricted to specific categories (fines, absence from duty, damage/loss caused, income tax, PF, etc.) and cannot exceed 50% of total wages in a period.
+
+SECTION 2: Termination & Notice
+2.1 - For employees classified as "workmen" under the Industrial Disputes Act, an employer generally must give one month's notice (or wages in lieu) and a valid reason before termination (for establishments with 100+ workmen, government permission may also be required for layoffs/retrenchment).
+2.2 - Termination without notice, without valid cause, or without following "last come first go" principle in retrenchment can be challenged before the Labour Commissioner or Industrial Tribunal.
+2.3 - For employees not covered as "workmen" (e.g., managerial/supervisory roles above a salary threshold), terms are primarily governed by the employment contract.
+
+SECTION 3: Filing a Complaint
+3.1 - A complaint for unpaid wages can be filed with the Labour Commissioner's office in the relevant state/region — no court fee for wage claims below a threshold amount.
+3.2 - For wage disputes, an application can be filed before the Authority under the Payment of Wages Act within 12 months of the wages becoming due.
+3.3 - For unfair termination/dismissal disputes, a complaint can be raised with the Labour Conciliation Officer first; if unresolved, it proceeds to the Industrial Tribunal/Labour Court.
+3.4 - Sexual harassment complaints at the workplace must be filed with the Internal Complaints Committee (ICC) under the POSH Act, 2013, within 3 months of the incident (extendable).
+
+SECTION 4: Statutory Benefits
+4.1 - Provident Fund (PF) - mandatory for establishments with 20+ employees; employer and employee both contribute (typically 12% of basic wage each).
+4.2 - Employees' State Insurance (ESI) - mandatory for establishments with 10+ employees where employee wages are below the ESI wage ceiling; provides medical benefits.
+4.3 - Gratuity - payable under the Payment of Gratuity Act, 1972 to employees who complete 5+ years of continuous service, at the rate of 15 days' wages per year of service.
+4.4 - Paid leave - most State Shops & Establishments Acts mandate a minimum number of paid casual/sick/earned leave days per year.

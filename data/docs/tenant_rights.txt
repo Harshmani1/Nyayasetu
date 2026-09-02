@@ -1,0 +1,29 @@
+TITLE: Tenant Rights in India — Rent, Deposit & Eviction (Reference Guide)
+SOURCE: Based on the Model Tenancy Act, 2021 (MTA) and general Rent Control Act principles followed across Indian states.
+NOTE: Tenancy law is a State subject. Each state (e.g., Maharashtra Rent Control Act, Delhi Rent Act) has its own version. The Model Tenancy Act, 2021 is a central template states are encouraged to adopt. Always confirm which act applies in your state.
+
+SECTION 1: Security Deposit Limits
+Under the Model Tenancy Act, 2021 (Section 5):
+1.1 - For residential property, the security deposit cannot exceed two (2) months' rent.
+1.2 - For non-residential (commercial) property, the security deposit cannot exceed six (6) months' rent.
+1.3 - The landlord must refund the security deposit at the time of taking back vacant possession of the premises, after deducting any legitimate dues (unpaid rent, cost of damage beyond normal wear and tear).
+
+SECTION 2: Timeline for Deposit Refund
+2.1 - The MTA requires the deposit to be returned "at the time of taking back vacant possession." In practice, most State Rent Authorities and rent agreements interpret this as within 30 days of the tenant vacating.
+2.2 - If the landlord delays or refuses to refund the deposit without valid reason (i.e., no unpaid rent, no property damage beyond normal wear and tear), the tenant has legal recourse via the Rent Authority / Rent Court set up under the applicable state Rent Act, or via a civil suit for recovery of money.
+2.3 - Normal wear and tear (paint fading, minor scuffs, natural aging of fittings) cannot be deducted from the deposit. Only actual damage caused by tenant negligence can be deducted, and the landlord should provide an itemized justification.
+
+SECTION 3: What a Tenant Can Do If Deposit Is Withheld
+3.1 - Send a written notice (email/letter) to the landlord formally requesting the refund, referencing the rental agreement and the applicable Rent Act/MTA provision, and give a reasonable deadline (e.g., 15 days).
+3.2 - If the landlord does not respond, file a complaint with the Rent Authority (where the state has adopted the MTA) or the Rent Controller/Rent Court under the applicable state Rent Control Act.
+3.3 - Alternatively, since withholding a deposit without cause is also a "deficiency in service" style dispute over money, a tenant can approach the Consumer Forum in some cases, or file a Small Causes Court / civil recovery suit for the deposit amount plus interest.
+3.4 - Keep evidence: the rental agreement, proof of rent payments, move-out photos/videos of the property condition, and all written communication with the landlord.
+
+SECTION 4: Eviction Protections
+4.1 - A landlord cannot evict a tenant without following due process — a valid notice period (as specified in the rental agreement or applicable Rent Act, commonly 1-3 months) and, where required, an order from the Rent Court/Rent Authority.
+4.2 - Landlords cannot forcibly evict tenants themselves (e.g., changing locks, cutting electricity/water) — this is illegal "self-help eviction" and can be reported to police and challenged in the Rent Court.
+4.3 - Valid grounds for eviction under most Rent Acts include: non-payment of rent, subletting without consent, using the property for illegal purposes, or the landlord's bona fide need for personal occupation (with notice).
+
+SECTION 5: Rent Increase Rules
+5.1 - Rent increases must follow the terms agreed in the rental agreement. Under the MTA, a landlord must give at least 3 months' notice before revising rent, unless the agreement specifies otherwise.
+5.2 - Arbitrary mid-lease rent hikes without a clause permitting it in the agreement are not enforceable.

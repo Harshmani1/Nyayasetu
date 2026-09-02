@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.db
+.env
+*.env
+venv/
+.venv/
+node_modules/
+dist/
+.claude/settings.local.json

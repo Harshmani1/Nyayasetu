@@ -1,0 +1,39 @@
+TITLE: Consumer Protection — Rights & Complaint Process (Reference Guide)
+SOURCE: Based on the Consumer Protection Act, 2019 (CPA 2019), which replaced the Consumer Protection Act, 1986.
+
+SECTION 1: Who Is a "Consumer"
+1.1 - Under Section 2(7) of the CPA 2019, a consumer is any person who buys goods or hires/avails services for consideration (payment), including online purchases, but excludes those who buy for resale or commercial purposes.
+1.2 - This covers e-commerce transactions explicitly — CPA 2019 introduced specific rules for e-commerce and online marketplaces.
+
+SECTION 2: Consumer Rights (Section 2(9))
+2.1 - Right to Safety - protection against goods/services hazardous to life and property.
+2.2 - Right to Information - to be informed about quality, quantity, purity, price of goods/services.
+2.3 - Right to Choose - access to a variety of goods/services at competitive prices.
+2.4 - Right to be Heard - to be heard and assured that interests receive due consideration.
+2.5 - Right to Seek Redressal - against unfair or restrictive trade practices.
+2.6 - Right to Consumer Education.
+
+SECTION 3: What Counts as a Complaint
+3.1 - A "deficiency in service" (Section 2(11)) - service that is faulty, imperfect, or falls short of the promised standard.
+3.2 - "Unfair trade practice" (Section 2(47)) - false advertising, misleading claims, false guarantees.
+3.3 - "Defective goods" (Section 2(10)) - goods that do not meet the quality, quantity, or standard claimed.
+3.4 - Overcharging beyond the price fixed by law or displayed on the product (MRP violations).
+
+SECTION 4: Where to File a Complaint (Consumer Commissions)
+4.1 - District Consumer Disputes Redressal Commission - for claims where the value of goods/services paid does not exceed Rs. 50 lakh.
+4.2 - State Consumer Disputes Redressal Commission - for claims between Rs. 50 lakh and Rs. 2 crore.
+4.3 - National Consumer Disputes Redressal Commission (NCDRC) - for claims exceeding Rs. 2 crore.
+4.4 - Complaints can also be filed online via the government's e-Daakhil portal (edaakhil.nic.in), which allows e-filing without visiting the commission in person.
+
+SECTION 5: Process & Timeline
+5.1 - No court fee for claims up to Rs. 5 lakh.
+5.2 - A complaint should ideally be filed within 2 years from the date the cause of action arose (Section 69), though delays can be condoned with sufficient reason.
+5.3 - Commissions are required to try to dispose of complaints within 3 months (or 5 months if the goods require testing).
+5.4 - Consumer Mediation Cells are also available for faster, out-of-court resolution.
+
+SECTION 6: Reliefs Available
+6.1 - Replacement or repair of defective goods.
+6.2 - Refund of the price paid.
+6.3 - Compensation for loss or injury suffered due to negligence.
+6.4 - Discontinuation of unfair trade practices.
+6.5 - Punitive damages in cases of proven negligence causing harm.
