@@ -6,7 +6,7 @@ import pickle
 import numpy as np
 import ollama
 
-from config import INDEX_PATH, OLLAMA_CHAT_MODEL, OLLAMA_EMBED_MODEL, TOP_K
+from backend.config import INDEX_PATH, OLLAMA_CHAT_MODEL, OLLAMA_EMBED_MODEL, TOP_K
 
 SYSTEM_PROMPT = """You are a legal information assistant for Indian citizens. \
 Answer the user's question using ONLY the CONTEXT provided below — do not use \

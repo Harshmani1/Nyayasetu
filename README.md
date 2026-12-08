@@ -1,210 +1,103 @@
-# NyayaSetu - Legal Guidance for Indian Citizens
+# NyayaSetu
 
-**NyayaSetu** is a RAG-powered legal and government-scheme advisor built with React + FastAPI + Tailwind, designed to empower ordinary Indians with accessible, grounded legal information.
+NyayaSetu is an Indian legal information workspace built with React, Vite, FastAPI, and retrieval-augmented generation (RAG). It retrieves provisions from live India Code and a curated local corpus, then uses Gemini to explain only the retrieved material with source citations. Workspace data uses MongoDB Atlas when a valid URI is configured and otherwise persists locally in SQLite.
 
-## 🎯 What's Inside
+> **Important scope limit:** NyayaSetu is not a lawyer, legal-advice service, or complete/current database of Indian law. Its included guides are secondary summaries and may be incomplete, outdated, or inapplicable to a state or a person's facts. Verify statutes, amendments, rules, deadlines, and procedure with an official source or qualified lawyer. For immediate danger, call 112.
 
-✅ **11 Core Features Implemented:**
-1. Personal Legal Case Workspace (create cases, track documents)
-2. Legal Document Generator (complaints, RTI, notices)
-3. Smart Document Analysis (local PDF/TXT review)
-4. Conversational Assistant (follow-up questions, context)
-5. Location-Based Guidance (find legal aid centers)
-6. Case Preparation Tools (evidence checklist, witnesses)
-7. Notifications & Reminders (deadline tracking)
-8. Trust & Accuracy (source citations, confidence scores)
-9. Admin Dashboard (manage knowledge base)
-10. Security & Privacy (auth, encrypted storage)
-11. Unique Differentiators (eligibility checker, emergency routing)
+## Run locally
 
-## 🏗️ Tech Stack
+Requirements: Python 3.10+ and Node.js 20.19+ or 22.12+. MongoDB Atlas is optional; SQLite is used automatically for local development when no valid Atlas URI is configured.
 
-| Layer | Tech | Why |
-|-------|------|-----|
-| Frontend | React 19 + Vite + Tailwind CSS v4 | Professional government portal look |
-| Backend | FastAPI + TF-IDF + MongoDB (optional) | Fast, scalable, source-grounded |
-| Icons | Lucide React | Accessible, consistent |
-| Optional LLM | Ollama (Llama 3.2) | Free, local, private |
+The Windows launcher starts the API on port 8001 and the Vite app on port 5173:
 
-## 🚀 Quick Start
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\run-project.ps1
+```
 
-### Frontend (New, Tailwind-based)
-```bash
+Or start each service in its own PowerShell terminal:
+
+```powershell
+# Project root: install Python dependencies once, then start the API
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8001 --reload
+```
+
+```powershell
+# Frontend directory
 cd frontend
 npm install
 npm run dev
-# Visit http://localhost:5173
 ```
 
-### Backend (FastAPI)
-1. Create a `.env` file in the project root with your OpenAI key:
-```bash
-OPENAI_API_KEY=your_openai_key_here
-OPENAI_MODEL=gpt-4o-mini
-DEFAULT_LANGUAGE=hindi
+Open `http://localhost:5173`. The API health check and interactive docs are at `http://127.0.0.1:8001/health` and `http://127.0.0.1:8001/docs`.
+
+Account registration and login are available in the web app. The first administrator account is assigned only when its email matches `ADMIN_EMAIL` in `backend/.env`; configure this before signing up that account. All other registrations receive the user role. Private matters, reminders, query history, and uploaded references require a valid session and are scoped to the signed-in account. Sessions last 30 days. This local prototype does not provide email verification or password recovery.
+
+To use Atlas, put a real connection URI in `MONGODB_URI` in the ignored `backend/.env` file, allow the machine in Atlas Network Access, and use a database user with read/write access. URL-encode special characters in the database password. `MONGO_URI` and the existing `NAYAYSETU_DB` setting are also accepted. Values containing literal `<...>` template placeholders are ignored and SQLite is used instead. Never commit or share the real `.env` file.
+
+To enable Gemini, add your key directly to `backend/.env` (never commit or share this file):
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
 ```
 
-2. Install dependencies and run the API:
-```bash
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-uvicorn backend.main:app --host 127.0.0.1 --port 8001 --reload
-# API: http://127.0.0.1:8001
+Install dependencies with `python -m pip install -r requirements.txt`, then restart the API. The React RAG Advisor explicitly sends `engine: "gemini"`; the API retrieves live India Code provisions and local passages before Gemini explains them with citations. If Gemini is not configured or its request fails, the advisor returns a clear error; it does not silently switch models or present excerpts as a generated explanation. Requests with no relevant sources do not call Gemini. The API also accepts `engine: "auto"` for other clients, which selects a configured provider.
+
+The API uses the `documents`, `query_history`, `matters`, `reminders`, and `matter_records` collections in Atlas, or equivalent tables in `database/data/nyayasetu_local.db` when running locally. The repository includes 11 citizen guides and 26 full-text Central Act snapshots in `database/data/docs/`; these 37 sources are idempotently seeded or refreshed at API startup. The five demo records in `database/data/legal_documents.json` are not loaded. To refresh the 26 pinned Act texts from India Code, run `venv\Scripts\python.exe backend\ingest_india_code.py`, then restart the API to rebuild its in-memory retrieval index.
+
+## What works
+
+- **RAG Advisor:** retrieves from live India Code and the local reference store, then uses Gemini to explain those passages with citations. It is a retrieval-grounded legal information workflow, not open-ended chat or a lawyer.
+- **Legal reference library:** searches the local notes and links to official legislation, Gazette, court, legal-aid, consumer, RTI, and cybercrime resources.
+- **Matter workspace:** stores matters, dated chronology entries, evidence references, and next-step status; export an editable text case brief. Evidence files are not uploaded.
+- **Research journal:** searches prior advisor questions and answers saved by the API.
+- **Reminders:** persists dates through the API in Atlas or local SQLite.
+- **Document check:** scans `.txt` and `.md` files up to 2 MB in the browser for date, amount, and selected keyword patterns. It does not interpret clauses or upload the file.
+- **Drafts:** builds editable starting points for common letters and an RTI request; drafts can be downloaded as text.
+- **Responsive interface:** desktop and mobile navigation, keyboard focus states, reduced-motion support, a multi-section footer, and a CSS 3D legal-book illustration.
+
+## Data coverage and verification
+
+The bundled corpus has 11 topic guides covering constitutional/civil rights, criminal procedure, consumer protection, cyber law, family law, government schemes/social welfare, labour rights, motor vehicles, property/land, RTI, and tenant rights, plus full-text snapshots of 26 selected Central Acts. Imported Act files preserve their India Code record link, catalog metadata, retrieval time, and any "as on" date found in the source text. The snapshots may still omit subsequent amendments, commencement notifications, rules, and state-specific procedure. This is **not** the full text of every one of the 847 Acts or 15,528 subordinate legislations listed by India Code, nor a database of every judgment or current scheme. Retrieval scores are similarity scores, not legal confidence scores.
+
+For authoritative, current material, use the primary source relevant to the issue:
+
+- [India Code](https://www.indiacode.nic.in/) — central and state legislation
+- [e-Gazette of India](https://egazette.gov.in/) — official notifications
+- [Supreme Court of India](https://www.sci.gov.in/) and [eCourts services](https://services.ecourts.gov.in/)
+- [NALSA](https://nalsa.gov.in/) — national legal-services and legal-aid information
+- [RTI Online](https://rtionline.gov.in/) — central public authorities; state processes may differ
+- [National Consumer Helpline](https://consumerhelpline.gov.in/)
+- [National Cyber Crime Reporting Portal](https://cybercrime.gov.in/)
+- [MyScheme](https://www.myscheme.gov.in/) — scheme discovery; confirm details with the administering authority
+- [Emergency response 112](https://112.gov.in/)
+
+When adding a text guide, put it under `database/data/docs/` and include `TITLE:`, `SOURCE:`, and optionally `CATEGORY:` lines. Local files are added or refreshed at API startup. The India Code importer only refreshes the pinned Acts in `database/data/india_code_acts.json`; review its output and the official source status before distributing a snapshot.
+
+## Privacy and security
+
+This project is a local prototype, not an encrypted or professionally managed case-management system. Sign-in uses salted PBKDF2 password hashes and 30-day bearer sessions; private workspace records are scoped to the signed-in account. Configure `ADMIN_EMAIL` in `backend/.env` before registering the administrator account. There is no email verification or password recovery, and the browser stores the session token in local storage. Atlas or SQLite stores matter notes, chronology entries, evidence references, reminders, legal references, and query history. When using Gemini, questions and retrieved excerpts are also sent to Google's Gemini API. Do not enter sensitive personal, medical, financial, or case-identifying information. Do not expose the API publicly without secure transport, retention controls, and a security review.
+
+## Development checks
+
+```powershell
+venv\Scripts\python.exe -m pytest tests/test_backend.py -q
+cd frontend
+npm run lint
+npm run build
 ```
 
-If no key is available, the app still works in offline TF-IDF mode. OpenAI mode is chosen automatically when the key is present.
+## API
 
-### Legacy Streamlit (Reference)
-```bash
-streamlit run app.py
-# Visit http://localhost:8501
-```
-
-## 📋 User Flows
-
-### 1. Authentication & Profile
-- Sign up: Create secure account with name, email, password
-- Profile: Update display name, password, privacy settings
-- Security: Hash password locally; localStorage session
-
-### 2. Ask Lex (RAG Search)
-- Type question in natural language
-- Backend searches documents, ranks by relevance
-- Returns grounded answer + source citations + confidence score
-- Download answer as text file
-
-### 3. Create & Manage Cases
-- New case: Title, parties, dates, notes
-- Attach documents: Upload PDF/TXT/MD evidence
-- Evidence checklist: Identity proof, agreements, receipts
-- Case stats: 03 open cases, 07 saved docs visible in dashboard
-
-### 4. Draft Documents
-- Select type: Consumer complaint, RTI, tenant notice, legal notice
-- Enter details: Your name, situation, dates, amounts
-- Auto-generate: Professional draft in editable form
-- Download: Save as .txt for further editing
-
-### 5. Check Scheme Eligibility
-- Select scheme: PM-Kisan, Ayushman Bharat, etc.
-- Enter state and occupation
-- Get: Eligibility requirements, needed documents, official portal link
-- Track: Add to reminders with application deadline
-
-### 6. Analyze Documents
-- Upload: PDF or TXT legal document
-- Extract: Local keyword scan (no server processing)
-- Identify: Deadlines, deposit amounts, clauses, agreements
-- Privacy: All processing happens in browser
-
-### 7. Manage Reminders
-- Add date: RTI response deadline, court date, scheme deadline
-- Track: Visual list of upcoming reminders
-- Alert: (Future) Email/SMS notifications on due date
-
-### 8. Profile & Security
-- Update profile: Name, password change
-- Privacy controls: Anonymous mode, auto-delete uploads
-- Session info: View login history, active sessions
-
-## 📱 UI/UX Highlights
-
-- **Government portal aesthetic**: Teal + neutral color scheme, professional layout
-- **Responsive design**: Works on desktop, tablet, mobile
-- **Accessibility**: Keyboard navigation, ARIA labels, high contrast
-- **Icons**: Lucide React (Shield, FileText, Home, Search, etc.)
-- **Sidebar navigation**: Persistent menu with notification badges
-- **Welcome banner**: Personalized greeting with user avatar
-- **Quick prompts**: Pre-filled common legal questions
-- **Topic cards**: Visual grid of legal areas (Tenant rights, Consumer, Schemes, RTI)
-
-## 🔗 API Reference
-
-### `/query` (POST)
-```json
-{
-  "query": "My landlord did not return deposit",
-  "engine": "tfidf",
-  "top_k": 4
-}
-```
-Returns: `{ answer, sources: [{title, category, source, score}] }`
-
-### `/documents` (GET/POST)
-Manage knowledge base documents
-
-### `/history` (GET)
-Retrieve query history (limit=20)
-
-## 💡 Example Usage
-
-```
-User: "Main tenant hoon, mera landlord ne 6 mahine se deposit nahi diya"
-
-NyayaSetu:
-✅ Answer: "In India, deposits must be returned within 30 days..."
-📄 Source: "Tenant Rights - Security Deposit"
-⚖️ Citation: Indian rental law Section 2
-📝 Suggested: Draft deposit refund letter
-📅 Reminder: Add 60-day response deadline
-```
-
-## 🔒 Privacy
-
-- Session-only storage (localStorage)
-- No API logging of personal details
-- Optional anonymous mode
-- Auto-delete uploaded files after session
-- Password hashing (demo: SHA256, production: Argon2)
-- HTTPS recommended for production
-
-## 📊 Deployment
-
-**Frontend (Vercel):**
-```bash
-cd frontend && npm run build && vercel deploy dist/
-```
-
-**Backend (Railway/Render):**
-```bash
-git push  # Auto-deploys with requirements.txt
-```
-
-## 📝 Example Queries
-
-- Main tenant hoon, mera landlord deposit nahi de raha
-- Consumer refund kaise mangaun?
-- PM-Kisan kaise apply karun?
-- Ayushman Bharat ke liye eligibility kaise check karun?
-- Mujhe rental agreement mein kaunse clause dekh lene chahiye?
-- RTI application kaise file karun?
-
-## 🎓 Legal Data Included
-
-- Tenant Rights & Security Deposits
-- Consumer Protection & Refunds
-- Government Schemes (PM-Kisan, Ayushman Bharat)
-- Right to Information (RTI) Act
-- Sample notices and complaint templates
-
-## 🚧 Future Roadmap
-
-- [ ] Hindi/Hinglish voice input
-- [ ] OCR for scanned PDFs
-- [ ] Email reminders
-- [ ] Lawyer consultation booking
-- [ ] Mobile app (React Native)
-- [ ] WhatsApp chatbot
-- [ ] Advanced case comparison
-
-## 📞 Support
-
-- Frontend: http://localhost:5173 (dev)
-- API Docs: http://127.0.0.1:8000/docs
-- Demo Login: test@example.com / password123
-
-**NyayaSetu** = न्याय (Rights) + सेतु (Bridge) → "Bridge to Justice"
-
----
-**Last Updated:** August 27, 2026
+- `GET /health` — service status
+- `GET /documents` — searchable reference records
+- `POST /documents` — add a reference record
+- `POST /query` — retrieve and generate a source-grounded answer (`engine: "auto"`, `"gemini"`, `"openai"`, `"ollama"`, or retrieval-only `"tfidf"`)
+- `GET /history` — recent locally stored queries
+- `GET/POST /matters`, `DELETE /matters/{id}` — matters persisted in Atlas or local SQLite
+- `GET/POST /matters/{id}/records`, `DELETE /matters/{id}/records/{record_id}` — matter chronology, evidence references, and next steps
+- `GET/POST /reminders`, `DELETE /reminders/{id}` — reminders persisted in Atlas or local SQLite

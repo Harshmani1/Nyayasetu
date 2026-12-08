@@ -8,7 +8,7 @@ import sys
 import numpy as np
 import ollama
 
-from config import DOCS_DIR, INDEX_PATH, OLLAMA_EMBED_MODEL
+from backend.config import DOCS_DIR, INDEX_PATH, OLLAMA_EMBED_MODEL
 
 SECTION_RE = re.compile(r"\n(?=SECTION \d+:)")
 

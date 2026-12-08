@@ -1,8 +1,6 @@
-import json
 import re
 import hashlib
 from datetime import datetime
-from pathlib import Path
 from typing import List, Dict
 
 import numpy as np
@@ -10,9 +8,8 @@ import streamlit as st
 from PyPDF2 import PdfReader
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from backend import database
 
-
-DATA_PATH = Path(__file__).parent / "data" / "legal_documents.json"
 
 st.set_page_config(page_title="LexRAG", page_icon="⚖️", layout="wide")
 
@@ -52,11 +49,8 @@ st.markdown(
 
 @st.cache_data(show_spinner=False)
 def load_default_documents() -> List[Dict]:
-    if not DATA_PATH.exists():
-        return []
-    with DATA_PATH.open("r", encoding="utf-8") as handle:
-        payload = json.load(handle)
-    return payload.get("documents", [])
+    database.init_db()
+    return database.list_documents()
 
 
 def read_text_from_upload(uploaded_file) -> str:
@@ -150,14 +144,19 @@ def search_documents(query: str, vectorizer, matrix, metadata, top_k: int = 4):
 
     query_vector = vectorizer.transform([query])
     scores = cosine_similarity(query_vector, matrix).ravel()
-    ranked_indices = np.argsort(scores)[::-1][:top_k]
+    ranked_indices = np.argsort(scores)[::-1]
 
     results = []
+    seen_documents = set()
     for idx in ranked_indices:
         score = float(scores[idx])
         if score <= 0.0:
             continue
         item = metadata[idx]
+        document_key = (item["title"], item["source"])
+        if document_key in seen_documents:
+            continue
+        seen_documents.add(document_key)
         results.append({
             "title": item["title"],
             "category": item["category"],
@@ -165,6 +164,8 @@ def search_documents(query: str, vectorizer, matrix, metadata, top_k: int = 4):
             "text": item["text"],
             "score": round(score, 3),
         })
+        if len(results) >= top_k:
+            break
     return results
 
 
@@ -447,15 +448,14 @@ if search_button and query.strip():
     st.markdown('</div>', unsafe_allow_html=True)
 
     if results:
-        confidence = min(99, round(results[0]["score"] * 100))
-        st.caption(f"Retrieval confidence: {confidence}%  ·  {len(results)} supporting passage(s)")
+        st.caption(f"{len(results)} distinct source document(s) matched. Similarity is not a legal-confidence score.")
         export_text = f"Question: {query}\n\nAnswer:\n{answer}\n\nSources:\n" + "\n".join(f"- {item['title']} ({item['source']})" for item in results)
         st.download_button("Download this answer", export_text, file_name="lexrag-answer.txt", mime="text/plain")
 
     st.subheader("Evidence trail")
     for index, result in enumerate(results, start=1):
-        with st.expander(f"{index}. {result['title']} — {result['category']} ({result['score']})"):
-            st.markdown(f'<div class="source-card"><div class="source-title">{result["title"]}</div><div class="source-meta">{result["category"]} · {result["source"]} · relevance {result["score"]}</div><p>{result["text"]}</p></div>', unsafe_allow_html=True)
+        with st.expander(f"{index}. {result['title']} — {result['category']}"):
+            st.markdown(f'<div class="source-card"><div class="source-title">{result["title"]}</div><div class="source-meta">{result["category"]} · {result["source"]}</div><p>{result["text"]}</p></div>', unsafe_allow_html=True)
 else:
     st.info("Choose a prompt or write your own question to retrieve relevant passages.")
 

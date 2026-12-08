@@ -8,3 +8,13 @@ venv/
 node_modules/
 dist/
 .claude/settings.local.json
+Nyayasetu/
+*.docx
+*.pdf
+*_diagram*.png
+performance_comparison_chart.png
+presentation_assets/
+scratch_pdf_text.txt
+backend/build_*.py
+/package.json
+/package-lock.json

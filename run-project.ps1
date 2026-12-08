@@ -1,28 +1,26 @@
+# NyayaSetu - Launch Script
 $projectRoot = "C:\Users\khare\OneDrive\Desktop\Legal Helper"
-$backendPath = Join-Path $projectRoot "backend"
 $frontendPath = Join-Path $projectRoot "frontend"
 
-Write-Host "Starting Legal Helper backend and frontend..." -ForegroundColor Cyan
+Write-Host "==========================================" -ForegroundColor Cyan
+Write-Host "   Starting NyayaSetu Legal Assistant...   " -ForegroundColor Yellow
+Write-Host "==========================================" -ForegroundColor Cyan
 
-# Activate venv if it exists
-if (Test-Path (Join-Path $projectRoot "venv\Scripts\Activate.ps1")) {
-    . (Join-Path $projectRoot "venv\Scripts\Activate.ps1")
-} else {
-    Write-Host "Virtual environment not found. Creating one..." -ForegroundColor Yellow
-    py -m venv "$projectRoot\venv"
-    . (Join-Path $projectRoot "venv\Scripts\Activate.ps1")
-}
+# 1. Start Backend in a new window
+Write-Host "[1/2] Starting Backend Server (FastAPI on http://127.0.0.1:8001)..." -ForegroundColor Green
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$projectRoot'; if (Test-Path '.\.venv\Scripts\Activate.ps1') { . '.\.venv\Scripts\Activate.ps1' } else { . '.\venv\Scripts\Activate.ps1' }; `$env:OPENBLAS_NUM_THREADS='1'; Write-Host 'NyayaSetu Backend Running on http://127.0.0.1:8001' -ForegroundColor Cyan; uvicorn backend.main:app --host 127.0.0.1 --port 8001 --reload"
 
-# Install dependencies if needed
-Set-Location $projectRoot
-python -m pip install -r requirements.txt
+Start-Sleep -Seconds 2
 
-# Start backend in a new PowerShell window
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$projectRoot'; .\venv\Scripts\Activate.ps1; python -m uvicorn backend.main:app --host 127.0.0.1 --port 8001"
+# 2. Start Frontend in a new window
+Write-Host "[2/2] Starting Frontend App (React Vite on http://localhost:5173)..." -ForegroundColor Green
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$frontendPath'; Write-Host 'NyayaSetu Frontend Running on http://localhost:5173' -ForegroundColor Cyan; npm run dev"
 
-# Start frontend in a new PowerShell window
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$frontendPath'; npm install; npm run dev -- --host 0.0.0.0"
+Start-Sleep -Seconds 3
 
-Write-Host "Backend and frontend have been started in separate windows." -ForegroundColor Green
-Write-Host "Frontend: http://localhost:5173" -ForegroundColor Green
-Write-Host "Backend: http://127.0.0.1:8001/docs" -ForegroundColor Green
+# 3. Open browser
+Start-Process "http://localhost:5173"
+
+Write-Host "`nBoth Backend and Frontend started successfully in their own windows!" -ForegroundColor Green
+Write-Host "Frontend: http://localhost:5173" -ForegroundColor Yellow
+Write-Host "Backend API: http://127.0.0.1:8001/docs" -ForegroundColor Yellow

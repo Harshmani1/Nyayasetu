@@ -1,0 +1,32 @@
+{
+  "catalog": "India Code, Legislative Department, Ministry of Law and Justice, Government of India",
+  "api_base": "https://indiacode.gov.in/server/api",
+  "records": [
+    { "uuid": "4bb3e636-ed67-4731-8fb1-7ebfd83e1584", "title": "The Bharatiya Nyaya Sanhita, 2023", "category": "Criminal law" },
+    { "uuid": "72592ac7-d084-4545-95d3-0c98dc49fac3", "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023", "category": "Criminal procedure" },
+    { "uuid": "9e461245-2c13-4171-9d9d-267425c01e1d", "title": "The Bharatiya Sakshya Adhiniyam, 2023", "category": "Evidence law" },
+    { "uuid": "37520cf3-5c3f-4c0b-aa4a-5985e6f522bf", "title": "The Right to Information Act, 2005", "category": "Public services" },
+    { "uuid": "1b6c1754-47b1-411e-9607-1712a9caf368", "title": "The Consumer Protection Act, 2019", "category": "Consumer law" },
+    { "uuid": "d41fe391-b9c0-40b1-afdc-ad034c7ac62f", "title": "The Information Technology Act, 2000", "category": "Cyber law" },
+    { "uuid": "2bbbcc40-38f1-4b15-ae94-646b85db4ee7", "title": "The Motor Vehicles Act, 1988", "category": "Transport law" },
+    { "uuid": "4311e86f-7d98-40b6-8a80-2195278207cb", "title": "The Protection of Women from Domestic Violence Act, 2005", "category": "Family and safety" },
+    { "uuid": "33e4083a-e967-4091-b91f-915b4d3f95a8", "title": "The Hindu Marriage Act, 1955", "category": "Family law" },
+    { "uuid": "6b55de27-1d75-4e3d-9613-7d189ab6091e", "title": "The Special Marriage Act, 1954", "category": "Family law" },
+    { "uuid": "2b436b95-ae89-4c5f-ab70-3d5ef5ffd8e8", "title": "The Transfer of Property Act, 1882", "category": "Property law" },
+    { "uuid": "c058fa9f-eaf0-4ca3-98f1-3443b087bca9", "title": "The Digital Personal Data Protection Act, 2023.", "category": "Data protection" },
+    { "uuid": "77a51a9b-c4c0-455c-809c-13d2efb3c8e5", "title": "The Code on Wages, 2019", "category": "Labour law" },
+    { "uuid": "8f89967d-6d71-4d1c-bed5-53b6bf63d432", "title": "The Industrial Relations Code, 2020", "category": "Labour law" },
+    { "uuid": "1105cbcb-a765-4321-9758-8b92289371ac", "title": "The Code on Social Security, 2020", "category": "Labour law" },
+    { "uuid": "68f0e43a-9120-4028-8e08-0f63f5a0e061", "title": "The Occupational Safety, Health and Working Conditions Code, 2020", "category": "Labour law" },
+    { "uuid": "769e081c-f8d1-4987-ab07-b93a11ae53ad", "title": "The Real Estate (Regulation and Development) Act, 2016.", "category": "Property law" },
+    { "uuid": "60dad1b9-bbf1-4310-8fa1-62643beab7a6", "title": "The Protection of Children from Sexual Offences Act, 2012", "category": "Child protection" },
+    { "uuid": "a742f03e-3129-4b8d-8dda-af2a36190b18", "title": "The Legal Services Authorities Act, 1987", "category": "Legal aid" },
+    { "uuid": "38b01c2d-f1b8-4b1f-a8bf-86b4da3b72a0", "title": "The Negotiable Instruments Act, 1881", "category": "Financial law" },
+    { "uuid": "e0a1c7bb-8bed-47d7-a0b6-9fd3c8a3944c", "title": "The Specific Relief Act, 1963", "category": "Civil law" },
+    { "uuid": "51601006-0e76-4a81-83ce-739f3a021112", "title": "The Arbitration and Conciliation Act, 1996", "category": "Dispute resolution" },
+    { "uuid": "f9c8fb04-363a-4779-b628-0d9f9bb997e0", "title": "The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989", "category": "Civil rights" },
+    { "uuid": "bfa75673-9ac9-4ce8-b5cf-836472c94203", "title": "The Juvenile Justice (Care and Protection of Children) Act, 2015.", "category": "Child protection" },
+    { "uuid": "0e782442-f035-4d53-aace-81b1552a8cf2", "title": "The Indian Contract Act, 1872", "category": "Civil law" },
+    { "uuid": "b020b170-1f08-440a-828f-8559cdc5f062", "title": "The Indian Easements Act, 1882", "category": "Property law" }
+  ]
+}

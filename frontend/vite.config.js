@@ -8,6 +8,16 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5173,
     strictPort: true,
+    proxy: {
+      '/auth': 'http://127.0.0.1:8001',
+      '/query': 'http://127.0.0.1:8001',
+      '/documents': 'http://127.0.0.1:8001',
+      '/matters': 'http://127.0.0.1:8001',
+      '/reminders': 'http://127.0.0.1:8001',
+      '/history': 'http://127.0.0.1:8001',
+      '/health': 'http://127.0.0.1:8001',
+      '/admin': 'http://127.0.0.1:8001',
+    },
   },
   preview: {
     host: '0.0.0.0',

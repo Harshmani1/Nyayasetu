@@ -1,9 +1,23 @@
+=====================================================
+NYAYASETU RUN COMMANDS (2 SEPARATE TERMINALS CHAHIYE)
+=====================================================
+
+--- TERMINAL 1 (Backend - FastAPI Server) ---
 cd "C:\Users\khare\OneDrive\Desktop\Legal Helper"
 .\.venv\Scripts\Activate.ps1
 $env:OPENBLAS_NUM_THREADS='1'
 uvicorn backend.main:app --host 127.0.0.1 --port 8001 --reload
 
+(Terminal 1 me likha aayega: "Application startup complete" - iska matlab backend successfully chal raha hai!)
 
 
+--- TERMINAL 2 (Frontend - New PowerShell Window Kholein) ---
 cd "C:\Users\khare\OneDrive\Desktop\Legal Helper\frontend"
-npx vite --host 0.0.0.0 --port 5173 --strictPort
+npm run dev
+
+(Phir browser me http://localhost:5173 kholein)
+
+=====================================================
+TIP: Aap direct 'run-project.ps1' ko run karke dono ek sath bhi start kar sakte hain:
+powershell -ExecutionPolicy Bypass -File .\run-project.ps1
+=====================================================
